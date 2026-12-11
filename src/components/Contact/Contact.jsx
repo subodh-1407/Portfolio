@@ -53,7 +53,7 @@ const Contact = () => {
       <ToastContainer />
 
       <div className="grid grid-cols-1 items-center justify-items-center gap-8 md:grid-cols-2 md:justify-items-stretch md:gap-12">
-        <div className="text-center md:text-left">
+        <div data-reveal className="text-center md:text-left">
           <h2 className="section-title text-3xl sm:text-4xl font-bold text-[#f0f5ff]">CONTACT</h2>
           <p className="text-[#a9b9d0] mt-4 text-lg font-semibold">
             I&rsquo;d love to hear from you&mdash;reach out for any opportunities or questions!
@@ -61,7 +61,7 @@ const Contact = () => {
         </div>
 
         {/* Contact Form */}
-        <div className="w-full max-w-lg md:justify-self-end bg-[#152238] p-4 sm:p-6 rounded-lg shadow-lg border border-[#304862]">
+        <div data-reveal className="w-full max-w-lg md:justify-self-end bg-[var(--portfolio-surface)] p-4 sm:p-6 rounded-lg shadow-lg border border-[#304862]">
           <h3 className="text-xl font-semibold text-[#f0f5ff] text-center">
             Connect With Me <span className="ml-1">🚀</span>
           </h3>
@@ -72,34 +72,34 @@ const Contact = () => {
               name="user_email"
               placeholder="Your Email"
               required
-              className="w-full p-3 rounded-md bg-[#0b1220] text-[#f0f5ff] border border-[#41607d] focus:outline-none focus:border-[#7dd3fc]"
+              className="w-full p-3 rounded-md bg-[var(--portfolio-bg)] text-[#f0f5ff] border border-[#41607d] focus:outline-none focus:border-[#7dd3fc]"
             />
             <input
               type="text"
               name="user_name"
               placeholder="Your Name"
               required
-              className="w-full p-3 rounded-md bg-[#0b1220] text-[#f0f5ff] border border-[#41607d] focus:outline-none focus:border-[#7dd3fc]"
+              className="w-full p-3 rounded-md bg-[var(--portfolio-bg)] text-[#f0f5ff] border border-[#41607d] focus:outline-none focus:border-[#7dd3fc]"
             />
             <input
               type="text"
               name="subject"
               placeholder="Subject"
               required
-              className="w-full p-3 rounded-md bg-[#0b1220] text-[#f0f5ff] border border-[#41607d] focus:outline-none focus:border-[#7dd3fc]"
+              className="w-full p-3 rounded-md bg-[var(--portfolio-bg)] text-[#f0f5ff] border border-[#41607d] focus:outline-none focus:border-[#7dd3fc]"
             />
             <textarea
               name="message"
               placeholder="Message"
               rows="4"
               required
-              className="w-full p-3 rounded-md bg-[#0b1220] text-[#f0f5ff] border border-[#41607d] focus:outline-none focus:border-[#7dd3fc]"
+              className="w-full p-3 rounded-md bg-[var(--portfolio-bg)] text-[#f0f5ff] border border-[#41607d] focus:outline-none focus:border-[#7dd3fc]"
             />
 
             {/* Send Button */}
             <button
               type="submit"
-              className="w-full bg-gradient-to-r from-[#7dd3fc] to-[#b2e7ff] py-3 text-[#0b1220] font-semibold rounded-md hover:opacity-90 transition"
+              className="portfolio-badge w-full py-3 font-semibold"
             >
               Send
             </button>

@@ -36,12 +36,12 @@ import glaLogo from './assets/education_logo/gla_logo.png';
 import vpsLogo from './assets/education_logo/vps_logo.png';
 
 // Project Section Logo's
-import githubdetLogo from './assets/work_logo/github_det.png';
-import csprepLogo from './assets/work_logo/cs_prep.png';
+import newsTogetherPreview from './assets/work_logo/news-together.webp';
+import imaginoPreview from './assets/work_logo/imagino.webp';
 import movierecLogo from './assets/work_logo/movie_rec.png';
 import taskremLogo from './assets/work_logo/task_rem.png';
-import npmLogo from './assets/work_logo/npm.png';
-import webverLogo from './assets/work_logo/web_dig.png';
+import textSyncPreview from './assets/work_logo/textsync.webp';
+import taskFlowPreview from './assets/work_logo/taskflow.webp';
 
 
 export const SkillsInfo = [
@@ -206,7 +206,7 @@ export const SkillsInfo = [
       title: "NewsTogether",
       description:
         "A multilingual news aggregation platform that provides personalized news content in various languages.",
-      image: githubdetLogo,
+      image: newsTogetherPreview,
       tags: ["React JS", "Node.js",  "Express","MongoDB","JavaScript", "API" , "Tailwind CSS"],
       github: "https://github.com/subodh-1407/NEWS_TOGETHER_APP",
       webapp: "https://news-together-app.vercel.app/",
@@ -216,7 +216,7 @@ export const SkillsInfo = [
       title: "IMAGINO App",
       description:
         "An AI-powered image generator web app that creates images from user prompts using a text-to-image API.",
-      image: csprepLogo,
+      image: imaginoPreview,
       tags: ["React JS", "Node.js",  "Express","MongoDB","JavaScript", "API" , "Tailwind CSS"],
       github: "https://github.com/subodh-1407/AI_IMAGE_GENERATOR",
       webapp: "https://ai-image-generator-nine-eta.vercel.app/",
@@ -236,7 +236,7 @@ export const SkillsInfo = [
       title: "TextSync App",
       description:
         "Real-time collaborative text editor that allows multiple users to edit the same document simultaneously.",
-      image: npmLogo,
+      image: textSyncPreview,
       tags: ["React JS", "Node.js",  "Express","MongoDB","JavaScript", "API" ,"WebSockets", "Tailwind CSS"],
       github: "https://github.com/subodh-1407/Real_Time_Editor",
       webapp: "https://real-time-editor-delta.vercel.app/",
@@ -256,7 +256,7 @@ export const SkillsInfo = [
       title: "Collaborative Todo Board App",
       description:
         "A real-time collaborative task management application built with React (frontend) and Node.js/Express (backend).",
-      image: webverLogo,
+       image: taskFlowPreview,
       tags: ["React JS", "Node.js",  "Express","MongoDB","JavaScript", "API" ,"WebSockets", "Tailwind CSS"],
       github: "https://github.com/subodh-1407/collaborative-todo-board",
       webapp: "https://collaborative-todo-board.vercel.app/",

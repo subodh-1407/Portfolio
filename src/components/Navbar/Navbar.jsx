@@ -27,11 +27,20 @@ export default function Navbar() {
   }
 
   return (
-    <nav aria-label="Main navigation" className="fixed inset-x-0 top-0 z-50 bg-[#0b1220] shadow-md px-[7vw] lg:px-portfolio">
+    <nav
+      aria-label="Main navigation"
+      className="fixed inset-x-0 top-0 z-50 bg-[var(--portfolio-bg)] shadow-md px-[var(--nav-gutter)]"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && isOpen) {
+          setIsOpen(false);
+          menuToggle.current.focus();
+        }
+      }}
+    >
       <div className="flex h-20 items-center justify-between gap-4 text-[#f0f5ff] xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-        <a href="#about" className="brand xl:justify-self-start" onClick={() => selectSection("about")}>
+        <a href="#about" className="brand min-w-0 text-sm sm:text-base xl:justify-self-start" onClick={() => selectSection("about")}>
           <span className="brand-mark" aria-hidden="true">SG</span>
-          <span>Subodh Gangwar</span>
+          <span className="truncate">Subodh Gangwar</span>
         </a>
         <button
           type="button"
@@ -46,13 +55,7 @@ export default function Navbar() {
         </button>
         <div
           id="portfolio-menu"
-          className={`${isOpen ? "flex" : "hidden"} absolute inset-x-[7vw] top-full max-h-[calc(100dvh-5rem)] flex-col items-center gap-3 overflow-y-auto rounded-b-lg bg-[#0b1220] p-4 shadow-lg xl:contents`}
-          onKeyDown={(event) => {
-            if (event.key === "Escape" && isOpen) {
-              setIsOpen(false);
-              menuToggle.current.focus();
-            }
-          }}
+          className={`${isOpen ? "flex" : "hidden"} absolute inset-x-[var(--nav-gutter)] top-full max-h-[calc(100dvh-5rem)] flex-col items-center gap-3 overflow-y-auto overscroll-contain rounded-b-lg bg-[var(--portfolio-bg)] p-4 shadow-lg xl:contents`}
         >
           <ul className="flex flex-col items-center text-[#c5d5e9] xl:flex-row xl:gap-4">
             {menuItems.map(([id, label]) => (

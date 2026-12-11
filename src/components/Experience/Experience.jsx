@@ -7,7 +7,7 @@ const Experience = () => {
       className="py-14 md:py-20 lg:py-24 px-[7vw] lg:px-portfolio font-sans bg-skills-gradient clip-path-custom-2"
     >
       {/* Section Title */}
-      <div className="text-center mb-16">
+      <div data-reveal className="text-center mb-16">
         <h2 className="section-title text-3xl sm:text-4xl font-bold text-[#f0f5ff]">EXPERIENCE</h2>
         <p className="text-[#a9b9d0] mt-4 text-lg font-semibold">
           A collection of my work experience and the roles I have taken in
@@ -18,7 +18,7 @@ const Experience = () => {
       {/* Experience Timeline */}
       <div className="relative pl-4 lg:pl-0">
         {/* Vertical line */}
-        <div className="absolute inset-y-0 left-0 w-1 bg-white lg:left-1/2 lg:-translate-x-1/2"></div>
+        <div aria-hidden="true" className="motion-timeline absolute inset-y-0 left-0 w-1 bg-white lg:left-1/2 lg:-translate-x-1/2"></div>
 
         {/* Experience Entries */}
         {experiences.map((experience, index) => (
@@ -30,7 +30,7 @@ const Experience = () => {
           >
             {/* Content Section */}
             <div
-              className="w-full min-w-0 p-4 sm:p-8 rounded-2xl shadow-2xl border border-[#304862] bg-[#152238] lg:w-[calc(50%-1.5rem)] transform transition-transform duration-300 ease-out hover:-translate-y-1"
+              data-reveal className="w-full min-w-0 p-4 sm:p-8 rounded-2xl shadow-2xl border border-[#304862] bg-[var(--portfolio-surface)] lg:w-[calc(50%-1.5rem)] transform transition-transform duration-300 ease-out hover:-translate-y-1"
             >
               {/* Flex container for image and text */}
               <div className="flex items-center gap-3 sm:gap-6">
@@ -68,7 +68,7 @@ const Experience = () => {
                   {experience.skills.map((skill, index) => (
                     <li
                       key={index}
-                      className="bg-[#20364e] text-[#c5d5e9] px-4 py-1 text-xs sm:text-sm rounded-lg mr-2 mb-2 border border-[#41607d]"
+                      className="bg-[var(--portfolio-raised)] text-[#c5d5e9] px-4 py-1 text-xs sm:text-sm rounded-lg mr-2 mb-2 border border-[#41607d]"
                     >
                       {skill}
                     </li>

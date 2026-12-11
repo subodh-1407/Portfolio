@@ -30,9 +30,15 @@ html {
 
 :root {
   --desktop-gutter: max(12vw, calc((100% - 80rem) / 2));
+  --nav-gutter: max(clamp(16px, 5vw, 72px), calc((100% - 80rem) / 2));
   --nav-badge-size: 2.1rem;
+  --portfolio-bg: #080e1a;
+  --portfolio-surface: #101b2f;
+  --portfolio-raised: #192a42;
+  --portfolio-underline: #7dd3fc;
+  --portfolio-gradient: linear-gradient(135deg, #559fd3, var(--portfolio-underline));
   color-scheme: dark;
-  background: #0b1220;
+  background: var(--portfolio-bg);
   color: #f0f5ff;
 }
 
@@ -43,14 +49,25 @@ section { scroll-margin-top: 5rem; }
   display: block;
   height: .25rem;
   margin-top: .75rem;
-  background: #7dd3fc;
+  background: var(--portfolio-underline);
 }
 .portfolio-background {
-  background: radial-gradient(ellipse at 72% 0%, #152238, transparent 70%) top center / 100% 44rem no-repeat #0b1220;
+  background: radial-gradient(ellipse at 72% 0%, var(--portfolio-surface), transparent 70%) top center / 100% 44rem no-repeat var(--portfolio-bg);
 }
 .intro-texture {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
+  background: var(--portfolio-bg);
+}
+.about-particles {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  opacity: .8;
+  pointer-events: none;
 }
 .intro-texture::before {
   content: "";
@@ -58,11 +75,7 @@ section { scroll-margin-top: 5rem; }
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgb(125 211 252 / 8%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(125 211 252 / 8%) 1px, transparent 1px);
-  background-size: 14px 24px;
-  mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
+  background: radial-gradient(ellipse 85% 85% at 50% 38%, transparent 0%, var(--portfolio-bg) 96%);
 }
 .intro-copy {
   position: relative;
@@ -97,15 +110,49 @@ section { scroll-margin-top: 5rem; }
 }
 
 .brand { gap: .7rem; font-weight: 700; white-space: nowrap; }
+.brand-mark,
+.portfolio-badge,
+.skill-tab.active {
+  border: 1px solid #355770;
+  border-radius: .55rem;
+  background: var(--portfolio-raised);
+  color: var(--portfolio-underline);
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.portfolio-badge:hover,
+.portfolio-badge:focus-visible,
+.skill-tab.active:hover,
+.skill-tab.active:focus-visible {
+  border-color: var(--portfolio-underline);
+  background: #203753;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%), 0 0 12px rgb(125 211 252 / 12%);
+}
+
+.portfolio-cv { border-radius: 9999px; }
+
+.portfolio-badge {
+  background:
+    linear-gradient(155deg, rgb(125 211 252 / 21%), transparent 58%),
+    linear-gradient(120deg, rgb(39 72 108 / 76%), rgb(18 40 65 / 88%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 15%), 0 6px 18px rgb(4 13 26 / 30%);
+  backdrop-filter: blur(10px);
+  transition: border-color .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.portfolio-badge:hover,
+.portfolio-badge:focus-visible {
+  background:
+    linear-gradient(155deg, rgb(125 211 252 / 26%), transparent 58%),
+    linear-gradient(120deg, rgb(39 72 108 / 84%), rgb(18 40 65 / 92%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%), 0 0 14px rgb(125 211 252 / 18%);
+}
+
 .brand-mark {
   display: grid;
   place-items: center;
   width: var(--nav-badge-size);
   aspect-ratio: 1;
-  border: 1px solid #355770;
-  border-radius: .55rem;
-  background: #142538;
-  color: #7dd3fc;
   font-size: .75rem;
 }
 
@@ -113,7 +160,7 @@ section { scroll-margin-top: 5rem; }
   padding: .65rem;
   border: 1px solid #37516c;
   border-radius: 1.6rem;
-  background: linear-gradient(145deg, #253f59, #101a2b 65%);
+  background: linear-gradient(145deg, #20344d, var(--portfolio-bg) 65%);
   box-shadow: 0 1.5rem 5rem #060a1280;
 }
 .portrait img {
@@ -139,18 +186,47 @@ section { scroll-margin-top: 5rem; }
   min-height: 2.75rem;
   border: 1px solid #2a3b53;
   border-radius: .65rem;
-  background: #142034;
+  background: var(--portfolio-surface);
   transition: color .2s ease, border-color .2s ease, background-color .2s ease;
 }
-.site-footer .icon-button:hover { border-color: #51748f; background: #152238; }
+.site-footer .icon-button:hover { border-color: #51748f; background: var(--portfolio-surface); }
 .back-top { min-height: 2.75rem; gap: .4rem; font-size: .9rem; font-weight: 600; }
 .site-footer a:hover { color: #7dd3fc; }
 
 @media (max-width: 639px) {
   .portrait img { aspect-ratio: 1; }
+  .footer-layout { flex-direction: column; justify-content: center; text-align: center; }
+}
+
+body:has(.project-dialog[open]) { overflow: hidden; }
+
+.project-glass {
+  border: 1px solid rgb(125 211 252 / 23%);
+  background:
+    radial-gradient(ellipse at 0 0, rgb(125 211 252 / 15%), transparent 58%),
+    linear-gradient(145deg, rgb(26 48 76 / 82%), rgb(10 19 34 / 92%) 70%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 9%), 0 18px 32px rgb(3 8 19 / 30%);
+}
+
+.project-glass:hover,
+.project-glass:focus-within {
+  border-color: rgb(125 211 252 / 52%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 18px 36px rgb(24 78 112 / 28%);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.portfolio-primary {
+  background: var(--portfolio-gradient);
+  color: var(--portfolio-bg);
+  box-shadow: 0 8px 24px rgb(29 75 112 / 28%);
+  transition: box-shadow .25s ease, filter .25s ease, transform .25s ease;
+}
+
+.portfolio-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 10px 28px rgb(35 90 116 / 38%);
 }

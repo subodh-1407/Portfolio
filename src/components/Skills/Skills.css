@@ -1,0 +1,62 @@
+.skills-trade {
+  --border: rgba(255, 255, 255, 0.15);
+  --text: #f5f5fa;
+  --text-dim: #b4bdd0;
+  --text-faint: #a0a9bd;
+  --accent-soft: #a78bfa;
+  --accent-2: #22d3ee;
+  --radius-sm: 10px;
+  --ease: cubic-bezier(.16,.84,.44,1);
+}
+
+.skills-heading { margin-bottom: 34px; }
+.skills-kicker {
+  color: var(--accent-2);
+  font-size: .76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.skills-title {
+  color: var(--text);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  margin-top: 8px;
+}
+
+.skills-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+.skill-tab {
+  padding: 10px 20px; border-radius: 100px; border: 1px solid var(--border); font-size: .84rem;
+  color: var(--text-dim); font-weight: 500; transition: all .3s var(--ease);
+}
+.skill-tab:hover { color: var(--text); border-color: var(--accent-soft); }
+.skill-tab.active { border-radius: 100px; }
+
+.skills-panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr)); gap: 14px; }
+
+.skill-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 22px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: rgba(255,255,255,.02); transition: transform .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
+}
+.skill-tile:hover { transform: translateY(-5px); border-color: var(--accent-soft); background: rgba(139,92,246,.06); }
+.skill-icon { width: 34px; height: 34px; object-fit: contain; }
+.skill-name { font-size: .76rem; color: var(--text-dim); text-align: center; }
+
+.concepts-wrap { margin-top: 52px; }
+.concepts-label { font-size: .76rem; color: var(--text-faint); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 16px; }
+.concepts-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+.concept-pill {
+  padding: 9px 16px; border-radius: 100px; border: 1px dashed var(--border); font-size: .8rem;
+  color: var(--text-dim); transition: border-color .25s, color .25s;
+}
+.concept-pill:hover { border-color: var(--accent-2); color: var(--text); border-style: solid; }
+
+@media (max-width: 480px) {
+  .skills-panel { grid-template-columns: repeat(auto-fill, minmax(min(100%, 100px), 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-tile:hover { transform: none; }
+}
